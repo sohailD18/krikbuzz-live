@@ -13,8 +13,8 @@ def balls_after(match_id, since):
 
 
 @database_sync_to_async
-def match_exists(match_id):
-    return Match.objects.filter(pk=match_id).exists()
+def get_last_seq(match_id):
+    return Match.objects.filter(pk=match_id).values_list("last_seq", flat=True).first()
 
 
 class MatchConsumer(AsyncJsonWebsocketConsumer):
@@ -26,9 +26,11 @@ class MatchConsumer(AsyncJsonWebsocketConsumer):
         except ValueError:
             since = 0
 
-        if not await match_exists(self.match_id):
+        last_seq = await get_last_seq(self.match_id)
+        if last_seq is None:
             await self.close(code=4404)
             return
+        since = min(since, last_seq)      # a "future" since can't hide live balls
 
         self.group = group_name(self.match_id)
         self.replaying = True

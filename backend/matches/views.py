@@ -1,5 +1,7 @@
-from accounts.permissions import IsAdmin
+from asgiref.sync import async_to_sync
 from .services import broadcast_ball, create_next_ball
+
+from accounts.permissions import IsAdmin
 
 from django.db.models import Max
 from rest_framework.decorators import api_view, permission_classes
