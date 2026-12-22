@@ -1,5 +1,5 @@
 from accounts.permissions import IsAdmin
-from .services import create_next_ball
+from .services import broadcast_ball, create_next_ball
 
 from django.db.models import Max
 from rest_framework.decorators import api_view, permission_classes
@@ -56,4 +56,5 @@ def balls_since(request, match_id):
 def simulate(request, match_id):
     _match_or_404(match_id)
     ball = create_next_ball(match_id)
+    async_to_sync(broadcast_ball)(ball.to_dict(), match_id)
     return Response(ball.to_dict(), status=201)
