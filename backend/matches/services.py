@@ -4,6 +4,8 @@ from asgiref.sync import sync_to_async
 from channels.layers import get_channel_layer
 from django.db import transaction
 
+from predictions.scoring import over_is_complete, score_over
+
 from .models import Ball, Match
 
 BATTERS = ["Rohit", "Gill", "Kohli", "Iyer", "Pant", "Jadeja"]
@@ -45,9 +47,14 @@ def create_next_ball(match_id="demo"):
 
     m.last_seq += 1
     m.save(update_fields=["last_seq"])
-    return Ball.objects.create(
+    ball = Ball.objects.create(
         match=m, seq=m.last_seq, innings=innings, over=over, ball_in_over=ball_in_over,
         batter=random.choice(BATTERS), bowler=BOWLERS[over % len(BOWLERS)], **d)
+
+    # score predictions right after the sixth legal ball, in the same transaction
+    if ball.is_legal and over_is_complete(m, innings, over):
+        score_over(m, innings, over)
+    return ball
 
 
 async def broadcast_ball(ball_dict, match_id="demo"):
