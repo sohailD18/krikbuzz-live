@@ -1,3 +1,6 @@
+from accounts.permissions import IsAdmin
+from .services import create_next_ball
+
 from django.db.models import Max
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import NotFound
@@ -47,3 +50,10 @@ def balls_since(request, match_id):
         since = 0
     qs = Ball.objects.filter(match=m, seq__gt=since).order_by("seq")
     return Response({"balls": [b.to_dict() for b in qs]})
+
+@api_view(["POST"])
+@permission_classes([IsAdmin])
+def simulate(request, match_id):
+    _match_or_404(match_id)
+    ball = create_next_ball(match_id)
+    return Response(ball.to_dict(), status=201)
