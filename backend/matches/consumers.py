@@ -68,3 +68,6 @@ class MatchConsumer(AsyncJsonWebsocketConsumer):
 
     async def commentary_event(self, event):   # used in Phase 6
         await self.send_json(event["payload"])
+        
+    async def chat_event(self, event):
+        await self.send_json(event["payload"])
