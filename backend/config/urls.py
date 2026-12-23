@@ -8,4 +8,5 @@ urlpatterns = [
     path("api/", include("matches.urls")),
     path("api/", include("predictions.urls")),
     path("api/", include("chat.urls")),
+    path("api/", include("ai.urls")),
 ]

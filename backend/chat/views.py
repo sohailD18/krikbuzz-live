@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from matches.services import group_name
 from matches.views import _match_or_404
 from .models import ChatMessage
-from .moderation import is_abusive
+from .moderation import is_abusive, llm_flags
 from .ratelimit import allow
 
 
@@ -19,7 +19,7 @@ def post_chat(request, match_id):
         return Response({"detail": "text must be 1 to 300 characters."}, status=400)
     if not allow(request.user.id):
         return Response({"detail": "Slow down: max 5 messages per 10 seconds."}, status=429)
-    if is_abusive(text):
+    if is_abusive(text) or llm_flags(text):
         return Response({"detail": "Message blocked by moderation."}, status=422)
     msg = ChatMessage.objects.create(match=m, user=request.user, text=text)
     async_to_sync(get_channel_layer().group_send)(

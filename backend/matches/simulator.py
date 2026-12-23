@@ -2,17 +2,22 @@ import asyncio
 import logging
 
 from .services import broadcast_ball, create_next_ball_async
+from ai.commentary import commentary_task
 
 log = logging.getLogger(__name__)
 INTERVAL = 3.0
 _task = None
-
+_bg = set()
 
 async def run_forever(match_id="demo"):
     while True:
         try:
             ball = await create_next_ball_async(match_id)
             await broadcast_ball(ball.to_dict(), match_id)
+            d = ball.to_dict()
+            t = asyncio.create_task(commentary_task(d, match_id))
+            _bg.add(t)
+            t.add_done_callback(_bg.discard)
             log.info("ball seq=%s", ball.seq)
         except Exception:
             log.exception("simulator tick failed")
