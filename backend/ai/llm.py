@@ -48,8 +48,17 @@ def complete(system, user, timeout=4, max_tokens=80):
                 timeout=timeout)
             r.raise_for_status()
             return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except httpx.HTTPStatusError as e:
+        if e.response.status_code == 429:
+            wait = e.response.headers.get("retry-after", "")
+            try:
+                secs = float(wait)
+            except ValueError:
+                secs = 60
+            _pause_until = time.monotonic() + max(secs, 30)
+            log.warning("llm rate limited, pausing %ss", int(max(secs, 30)))
+        else:
+            log.warning("llm call failed: %s", e.response.status_code)
     except Exception as e:  # never let the LLM break anything
-        if "429" in str(e):
-            _pause_until = time.monotonic() + 20      # back off, use templates meanwhile
         log.warning("llm call failed: %s", e)
     return None

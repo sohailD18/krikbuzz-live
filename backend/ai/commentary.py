@@ -56,7 +56,7 @@ def _consistent(text, b):
 
 def build(b):
     """Sync. LLM only for notable balls, template otherwise."""
-    notable = b["wicket"] or b["runs"] in (4, 6) or b["extras"] > 0
+    notable = b["wicket"] or b["runs"] in (4, 6)
     if notable and llm.provider():
         text = llm.complete(SYSTEM, "FACTS: " + facts(b))
         if text and _consistent(text.strip('"'), b):
