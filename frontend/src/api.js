@@ -26,6 +26,7 @@ export async function api(path, { method = "GET", body } = {}) {
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+      if (res.status === 401 && getToken()) { setSession(null); window.location.reload(); }
     const msg = data.detail
       || Object.values(data).flat().join(" ")
       || `Request failed (${res.status})`;
