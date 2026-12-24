@@ -12,6 +12,7 @@ export default function Scoreboard() {
   const connection = useStore((s) => s.connection);
   const sb = scoreOf(balls);
   const [label, cls] = BADGE[connection];
+  const online = typeof navigator === "undefined" ? true : navigator.onLine;
 
   return (
     <section aria-labelledby="sb-h" className="rounded-xl bg-emerald-800 text-white p-4 shadow">
@@ -19,6 +20,14 @@ export default function Scoreboard() {
         <h2 id="sb-h" className="text-sm uppercase tracking-wide opacity-80">India vs Australia</h2>
         <span role="status" className={`text-xs font-semibold px-2 py-1 rounded-full ${cls}`}>{label}</span>
       </div>
+
+      {connection !== "live" && (
+        <p className="mt-2 text-xs bg-white/15 rounded px-2 py-1">
+          {online
+            ? "Reconnecting. Showing the last known score."
+            : "You are offline. Showing the last saved scorecard."}
+        </p>
+      )}
 
       {!sb ? (
         <p className="mt-4 text-lg">Waiting for the first ball…</p>
