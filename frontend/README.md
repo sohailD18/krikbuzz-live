@@ -1,16 +1,32 @@
-# React + Vite
+# Krikbuzz Live: frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 18 + Vite + Tailwind. State is in Zustand, live data comes from a native WebSocket that reconnects with its last `seq`.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+cp .env.example .env     # or create .env with the two variables below
+npm run dev              # http://localhost:5173
+npm run build && npm run preview   # production build with the service worker (http://localhost:4173)
+```
 
-## React Compiler
+## Environment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Variable | Example |
+|---|---|
+| `VITE_API_URL` | `http://localhost:8000` |
+| `VITE_WS_URL` | `ws://localhost:8000` (use `wss://` when deployed over HTTPS) |
 
-## Expanding the Oxlint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| File | Purpose |
+|---|---|
+| `src/api.js` | REST client, token handling |
+| `src/store.js` | Zustand store, merges history and live balls by `seq`, caches the last scorecard |
+| `src/useMatchSocket.js` | WebSocket with backoff, reconnect from `lastSeq`, back-forward cache recovery |
+| `src/Scoreboard.jsx`, `BallFeed.jsx` | Live score and ball-by-ball feed |
+| `src/Predictions.jsx`, `Leaderboard.jsx` | Over predictions and ranking |
+| `src/Chat.jsx`, `Ask.jsx` | Fan chat and Ask the match (with voice) |
+
+Accessibility: semantic landmarks, labelled inputs, `aria-live` regions for the score and feed, visible focus rings.

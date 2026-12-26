@@ -5,7 +5,7 @@ A real-time cricket match centre: live scoreboard, ball-by-ball feed with AI com
 - **Live app:** https://krikbuzz-live-flame.vercel.app
 - **API:** https://krikbuzz-live-production-695e3fca.up.railway.app (`/api/health`)
 - **Demo match id:** `demo` (a simulator emits a ball every 3 seconds, forever)
-- **Test admin:** `<admin email>` / `<admin password>` (fans sign up in the app)
+- **Admin access:** credentials are provided in the submission form (admin-only: `POST /api/matches/:id/simulate`). Fans sign up in the app.
 
 ## Architecture
 
@@ -54,6 +54,7 @@ Environment variables: `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORI
 ```bash
 cd backend && pytest                       # 28 tests: auth, scoreboard, replay, predictions, chat, AI
 python scripts/load_test.py "wss://<host>/ws?matchId=demo&since=999999"   # 50 clients
+Measured on the live Railway link: 50 clients, every ball delivered to all of them with a first-to-last spread of 21 to 39 ms on the latest run (first run: 31 to 369 ms), measured from a home network. On localhost the spread was 11 to 27 ms.
 ```
 
 Measured on the live Railway link: 50 clients, every ball delivered to all of them with a first-to-last spread of 31 to 369 ms (measured from a home network). On localhost the spread was 11 to 27 ms.
@@ -107,3 +108,8 @@ Fixes: run many stateless hub instances behind a load balancer, with Redis pub/s
 - Single instance: the channel layer, chat rate limiter and simulator are in-memory. Redis pub/sub (stretch goal G1) is designed above but not built.
 - Chat moderation is a keyword filter plus an optional LLM check, which fails open.
 - The free Groq tier rate-limits; most commentary lines are templates, with the LLM used for wickets, fours and sixes.
+
+## Bonus features
+
+- **PWA:** installable, with the app shell cached by a service worker and the last scorecard saved locally, so it opens offline and shows the last known score. API and WebSocket traffic is never cached.
+- **Voice "Ask the match":** speech recognition for the question and read-aloud for the answer (Chrome and Edge). It goes through the same grounded `/ask` endpoint.
