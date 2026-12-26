@@ -9,7 +9,7 @@ from .services import group_name
 
 @database_sync_to_async
 def balls_after(match_id, since):
-    return [b.to_dict() for b in Ball.objects.filter(match_id=match_id, seq__gt=since).order_by("seq")]
+    return [b.to_dict() for b in Ball.objects.filter(match_id=match_id, seq__gt=since).order_by("seq")[:1000]]
 
 
 @database_sync_to_async

@@ -50,7 +50,7 @@ def balls_since(request, match_id):
         since = int(request.query_params.get("since", 0))
     except ValueError:
         since = 0
-    qs = Ball.objects.filter(match=m, seq__gt=since).order_by("seq")
+    qs = Ball.objects.filter(match=m, seq__gt=since).order_by("seq")[:1000]
     return Response({"balls": [b.to_dict() for b in qs]})
 
 @api_view(["POST"])
