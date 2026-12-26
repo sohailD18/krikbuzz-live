@@ -15,7 +15,7 @@ def _auth_response(user, code=status.HTTP_200_OK):
     return Response({"token": str(token), "user": UserSerializer(user).data}, status=code)
 
 
-@api_view(["GET"])
+@api_view(["GET", "HEAD"])
 @permission_classes([AllowAny])
 def health(request):
     return Response({"status": "ok"})
