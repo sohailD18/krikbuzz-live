@@ -37,7 +37,7 @@ export default function Predictions() {
   const done = open && mine.some((p) => p.innings === open.innings && p.over === open.over);
 
   return (
-    <section aria-labelledby="pred-h" className="rounded-xl bg-white p-4 shadow">
+    <section aria-labelledby="pred-h" className="rounded-xl bg-white p-4 shadow min-h-40">
       <h2 id="pred-h" className="font-semibold mb-1">Predict the next over</h2>
       {!open ? <p className="text-slate-500">Loading…</p> : (
         <>

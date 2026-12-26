@@ -14,7 +14,7 @@ export default function Leaderboard() {
   }, []);
 
   return (
-    <section aria-labelledby="lb-h" className="rounded-xl bg-white p-4 shadow">
+    <section aria-labelledby="lb-h" className="rounded-xl bg-white p-4 shadow min-h-40">
       <h2 id="lb-h" className="font-semibold mb-2">Leaderboard</h2>
       {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
       {rows === null && !err ? <p className="text-slate-500">Loading…</p>

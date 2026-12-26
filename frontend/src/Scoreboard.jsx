@@ -51,7 +51,9 @@ export default function Scoreboard() {
       </p>
 
       {!sb ? (
-        <p className="mt-3 text-lg">Waiting for the first ball…</p>
+      <div className="mt-2 min-h-[3.75rem] flex items-center">
+        <p className="text-lg">Waiting for the first ball…</p>
+      </div>
       ) : (
         <div className="mt-2 flex items-end justify-between gap-3 min-h-[3.75rem]">
           <div aria-live="polite" aria-atomic="true">
