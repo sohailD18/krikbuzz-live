@@ -25,9 +25,9 @@ export default function Chat() {
   }
 
   return (
-    <section aria-labelledby="chat-h" className="rounded-xl bg-white p-4 shadow">
+    <section aria-labelledby="chat-h" className="rounded-xl bg-white p-4 shadow h-full flex flex-col min-h-0">
       <h2 id="chat-h" className="font-semibold mb-2">Fan chat</h2>
-      <div className="h-48 overflow-y-auto space-y-1 text-sm border rounded p-2" role="log" aria-live="polite">
+      <div className="flex-1 min-h-40 overflow-y-auto space-y-1 text-sm border rounded p-2" role="log" aria-live="polite">
         {!loaded ? <p className="text-slate-500">Loading…</p>
           : chat.length === 0 ? <p className="text-slate-500">No messages yet. Say hello!</p>
           : chat.map((m) => <p key={m.id}><span className="font-semibold">{m.user}:</span> {m.text}</p>)}

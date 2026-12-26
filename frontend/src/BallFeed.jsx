@@ -14,12 +14,12 @@ export default function BallFeed() {
   const recent = [...balls].reverse().slice(0, 30);
 
   return (
-    <section aria-labelledby="feed-h" className="rounded-xl bg-white p-4 shadow">
+    <section aria-labelledby="feed-h" className="rounded-xl bg-white p-4 shadow h-full flex flex-col min-h-0">
       <h2 id="feed-h" className="font-semibold mb-3">Ball by ball</h2>
       {recent.length === 0 ? (
         <p className="text-slate-500">No balls yet. The next delivery will appear here.</p>
       ) : (
-        <ol className="space-y-2" aria-live="polite" aria-relevant="additions">
+        <ol className="space-y-2 flex-1 min-h-0 overflow-y-auto pr-1" aria-live="polite" aria-relevant="additions">
           {recent.map((b) => (
             <li key={b.seq} className="flex items-start gap-3">
               <span className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold ${chip(b)}`}
