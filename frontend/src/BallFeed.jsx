@@ -30,7 +30,7 @@ export default function BallFeed() {
                 <p className="text-xs text-slate-500">
                   Over {b.over}.{b.ball} · {b.bowler} to {b.batter}
                 </p>
-                <p className="text-sm">{commentary[b.seq] || <span className="text-slate-400">…</span>}</p>
+                <p className="text-sm">{commentary[b.seq] || <span className="text-slate-500">…</span>}</p>
               </div>
             </li>
           ))}

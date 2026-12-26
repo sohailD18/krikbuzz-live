@@ -31,7 +31,7 @@ export default function Scoreboard() {
       className="rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-900 text-white p-3 sm:p-4 shadow"
     >
       <div className="flex items-center justify-between">
-        <h2 id="sb-h" className="text-xs sm:text-sm uppercase tracking-wide opacity-80">
+        <h2 id="sb-h" className="text-xs sm:text-sm uppercase tracking-wide text-emerald-100">
           India vs Australia
         </h2>
         <span role="status" className={`text-xs font-semibold px-2 py-1 rounded-full ${cls}`}>
@@ -51,16 +51,16 @@ export default function Scoreboard() {
       </p>
 
       {!sb ? (
-      <div className="mt-2 min-h-[3.75rem] flex items-center">
-        <p className="text-lg">Waiting for the first ball…</p>
-      </div>
+        <div className="mt-2 min-h-[3.75rem] flex items-center">
+          <p className="text-lg">Waiting for the first ball…</p>
+        </div>
       ) : (
         <div className="mt-2 flex items-end justify-between gap-3 min-h-[3.75rem]">
           <div aria-live="polite" aria-atomic="true">
             <p className="text-4xl sm:text-5xl font-bold tabular-nums leading-none">
               {sb.runs}/{sb.wickets}
             </p>
-            <p className="mt-1 text-xs sm:text-sm opacity-90">
+            <p className="mt-1 text-xs sm:text-sm text-emerald-50">
               Innings {sb.innings} · {sb.overs} ov · RR {sb.runRate}
             </p>
           </div>
