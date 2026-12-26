@@ -14,7 +14,7 @@ export default function BallFeed() {
   const recent = [...balls].reverse().slice(0, 30);
 
   return (
-    <section aria-labelledby="feed-h" className="rounded-xl bg-white p-4 shadow h-full flex flex-col min-h-0">
+    <section aria-labelledby="feed-h" className="rounded-xl bg-white p-4 shadow h-full flex flex-col min-h-[16rem]">
       <h2 id="feed-h" className="font-semibold mb-3">Ball by ball</h2>
       {recent.length === 0 ? (
         <p className="text-slate-500">No balls yet. The next delivery will appear here.</p>

@@ -54,7 +54,7 @@ function Match() {
         </div>
       </main>
 
-      <nav aria-label="Sections" className="lg:hidden bg-white border-t border-slate-200 grid grid-cols-4 pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Sections" className="lg:hidden bg-white border-t border-slate-200 grid grid-cols-4 h-14 pb-[env(safe-area-inset-bottom)]">
         {TABS.map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)} aria-current={tab === id ? "page" : undefined}
             className={`py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-600 ${tab === id ? "text-emerald-700 border-t-2 border-emerald-700 -mt-px" : "text-slate-700"}`}>

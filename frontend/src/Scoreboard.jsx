@@ -64,7 +64,7 @@ export default function Scoreboard() {
               Innings {sb.innings} · {sb.overs} ov · RR {sb.runRate}
             </p>
           </div>
-          <div className="flex gap-1 flex-wrap justify-end min-h-7" aria-label="This over">
+          <div className="flex gap-1 justify-end h-7 overflow-hidden" aria-label="This over">
             {thisOver.map((b) => (
               <span
                 key={b.seq}
