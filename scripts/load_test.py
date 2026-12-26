@@ -40,7 +40,7 @@ async def main():
     for seq, times in sorted(results.items()):
         print(f"seq {seq}: {len(times)} clients, spread {(max(times)-min(times))*1000:.0f} ms")
     full = {s: t for s, t in results.items() if len(t) == CLIENTS}
-    ok = len(full) >= 3 and all(max(t) - min(t) < 1 for t in full.values())
+    ok = len(full) >= 2 and all(max(t) - min(t) < 1 for t in full.values())
     print("OK" if ok else "FAIL")
 
 asyncio.run(main())

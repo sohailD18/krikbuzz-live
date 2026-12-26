@@ -36,7 +36,7 @@ def create_next_ball(match_id="demo"):
 
     last = m.balls.order_by("-seq").first()
     innings = last.innings if last else 1
-    legal = m.balls.filter(innings=innings, is_legal=True).count()
+    legal = (last.over * 6 + (last.ball_in_over if last.is_legal else last.ball_in_over - 1)) if last else 0
 
     if legal >= m.max_overs * 6:
         innings, legal = innings + 1, 0
@@ -52,7 +52,7 @@ def create_next_ball(match_id="demo"):
         batter=random.choice(BATTERS), bowler=BOWLERS[over % len(BOWLERS)], **d)
 
     # score predictions right after the sixth legal ball, in the same transaction
-    if ball.is_legal and over_is_complete(m, innings, over):
+    if ball.is_legal and ball.ball_in_over == 6 and over_is_complete(m, innings, over):
         score_over(m, innings, over)
     return ball
 

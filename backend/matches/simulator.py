@@ -5,7 +5,7 @@ from .services import broadcast_ball, create_next_ball_async
 from ai.commentary import commentary_task
 
 log = logging.getLogger(__name__)
-INTERVAL = 3.0
+INTERVAL = 2.0
 _task = None
 _bg = set()
 
@@ -24,6 +24,7 @@ async def run_forever(match_id="demo"):
             log.info("ball seq=%s", ball.seq)
         except Exception:
             log.exception("simulator tick failed")
+        log.info("tick took %.2fs", time.monotonic() - started)
         await asyncio.sleep(max(0.0, INTERVAL - (time.monotonic() - started)))
 
 
