@@ -9,8 +9,11 @@ INTERVAL = 3.0
 _task = None
 _bg = set()
 
+import time
+
 async def run_forever(match_id="demo"):
     while True:
+        started = time.monotonic()
         try:
             ball = await create_next_ball_async(match_id)
             await broadcast_ball(ball.to_dict(), match_id)
@@ -21,7 +24,7 @@ async def run_forever(match_id="demo"):
             log.info("ball seq=%s", ball.seq)
         except Exception:
             log.exception("simulator tick failed")
-        await asyncio.sleep(INTERVAL)
+        await asyncio.sleep(max(0.0, INTERVAL - (time.monotonic() - started)))
 
 
 def start(match_id="demo"):
