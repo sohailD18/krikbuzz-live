@@ -42,3 +42,12 @@ export const useStore = create((set) => ({
   setChat: (chat) => set({ chat }),
   addChat: (m) => set((s) => s.chat.some((x) => x.id === m.id) ? s : { chat: [...s.chat, m].slice(-100) }),
 }));
+
+// keep every tab in sync with the stored login (login or logout in one tab updates the others)
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key === "kb_user" || e.key === "kb_token") {
+      useStore.getState().setUser(getUser());
+    }
+  });
+}
