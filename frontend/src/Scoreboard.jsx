@@ -2,7 +2,7 @@ import { useStore } from "./store";
 import { scoreOf, ballLabel } from "./scoring";
 
 const BADGE = {
-  live: ["Live", "bg-emerald-100 text-emerald-800"],
+  live: ["Live", "bg-emerald-100 text-emerald-900"],
   connecting: ["Connecting…", "bg-amber-100 text-amber-800"],
   reconnecting: ["Reconnecting…", "bg-red-100 text-red-800"],
 };
